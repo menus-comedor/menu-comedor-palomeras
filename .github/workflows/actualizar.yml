@@ -1,23 +1,20 @@
-# Descarga el PDF del colegio, lo lee, guarda los datos en datos/
-# y, si ha cambiado algo, publica la web y el calendario en GitHub Pages.
+# Lee los PDF del colegio de la carpeta pdf/, guarda los datos en datos/
+# y publica la web y los calendarios en GitHub Pages.
 #
-# El colegio cambia el menú el último día de cada mes ("salvo algún retraso"),
-# así que solo miramos a diario alrededor del cambio de mes, y una vez por
-# semana el resto del mes por si corrigen algo.
+# Los PDF no se descargan aquí: la web del colegio frena las descargas que llegan desde los
+# servidores de GitHub ("One moment, please... your request is being verified"). Los descarga
+# un ordenador de casa con herramientas/subir_pdfs.py y los sube a pdf/, y eso lanza este
+# workflow. También se lanza al cambiar el código o la web, o a mano desde la pestaña Actions.
 #
-# Las ejecuciones programadas aparecen a nombre de quien modificó este fichero por última vez.
-# Usa una cuenta dedicada (aquí, menus-comedor-bot) si no quieres que aparezca tu usuario.
+# Las ejecuciones aparecen a nombre de quien sube los cambios. Usa una cuenta dedicada
+# (aquí, menus-comedor-bot) si no quieres que aparezca tu usuario.
 name: Actualizar menú
 
 on:
-  schedule:
-    # Hora en UTC: 5:37 UTC = 7:37 en Madrid en verano, 6:37 en invierno (evitamos las horas en punto).
-    - cron: "37 5 27-31,1-7 * *" # a diario del 27 al 7 (cambio de mes y posibles retrasos)
-    - cron: "37 5 * * 1" # y todos los lunes
   workflow_dispatch: # botón "Run workflow" en la pestaña Actions
   push:
     branches: [main]
-    paths: ["comedor/**", "web/**", "datos/**", "requirements.txt", ".github/workflows/actualizar.yml"]
+    paths: ["pdf/**", "comedor/**", "web/**", "datos/**", "requirements.txt", ".github/workflows/actualizar.yml"]
 
 permissions:
   contents: write # para guardar datos/ en el repositorio
@@ -49,8 +46,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
 
-      - name: Descargar y leer el menú
-        run: python -m comedor actualizar
+      - name: Leer el menú
+        run: python -m comedor actualizar --carpeta pdf
         env: # los secretos solo llegan a este paso
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -70,15 +67,11 @@ jobs:
             git push
           fi
 
-      # Solo publicamos si el menú ha cambiado (o si se lanza a mano o al cambiar el código).
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-        if: steps.guardar.outputs.cambiado == 'true' || github.event_name != 'schedule'
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        if: steps.guardar.outputs.cambiado == 'true' || github.event_name != 'schedule'
         with:
           path: sitio
       - id: desplegar
-        if: steps.guardar.outputs.cambiado == 'true' || github.event_name != 'schedule'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
       # Si hay menú nuevo (p. ej. el del mes siguiente), lanzamos ya el aviso de Telegram por si

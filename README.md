@@ -37,11 +37,14 @@ ningún ordenador encendido.
 ## Cómo funciona
 
 ```
-Del 27 al 7 de cada mes, cada mañana, y el resto del mes, los lunes (GitHub Actions)
-  1. Descarga los 9 PDF del colegio (siempre están en la misma dirección).
-  2. Los lee con pdfplumber y guarda cada mes en datos/MENU/AAAA-MM.json.
-  3. Si ha cambiado algo, genera la web y un calendario por menú (orientativo.ics,
-     sin-huevo.ics…) y los publica en GitHub Pages.
+Del 27 al 7 de cada mes, y los lunes, dos veces al día (un Mac de casa, ver el paso 6)
+  1. Descarga los 9 PDF del colegio (siempre están en la misma dirección) y, si han
+     cambiado, los sube a la carpeta pdf/ del repositorio.
+
+Cada vez que cambia algo en pdf/ (GitHub Actions)
+  2. Lee los PDF con pdfplumber y guarda cada mes en datos/MENU/AAAA-MM.json.
+  3. Genera la web y un calendario por menú (orientativo.ics, sin-huevo.ics…) y los
+     publica en GitHub Pages.
   4. Si hay mes nuevo del menú orientativo, avisa por Telegram y lanza el aviso del día
      (por si estaba esperando a que se publicara el menú).
 
@@ -50,6 +53,11 @@ De domingo a jueves a las 15:15 (cron-job.org lanza el workflow; GitHub reintent
      Solo se envía uno al día, aunque se lance varias veces. Si el menú de esos días aún no
      está publicado (cambio de mes), no se envía nada y se reintenta más tarde.
 ```
+
+¿Por qué los PDF los descarga un ordenador de casa y no GitHub? Porque la web del colegio frena
+las descargas automáticas que llegan desde los servidores de GitHub (responde con una página de
+"One moment, please... your request is being verified" en vez del PDF), pero no las que llegan
+desde una conexión normal.
 
 Cada plato se clasifica en grupos (pescado, huevo, carne, legumbres, pasta, arroz, patata)
 para el aviso de "mejor evitar en la cena". Las palabras están en
@@ -156,6 +164,33 @@ para que aparezca el botón de Telegram en la web.
   en GitHub.
 - No des permiso de escritura en tu repositorio a nadie en quien no confíes.
 
+### 6. Descarga de los PDF desde tu Mac
+
+Como la web del colegio no deja descargar los PDF a GitHub, los descarga tu ordenador. Hace falta
+un Mac que esté encendido (aunque sea dormido) alguno de los días de cambio de mes, y que en tu
+copia del repositorio puedas hacer `git push`.
+
+Desde tu copia del repositorio, en la Terminal:
+
+```bash
+bash herramientas/instalar-mac.sh
+```
+
+Esto:
+
+- crea una copia aparte del repositorio en `~/Library/Application Support/menu-comedor`
+  (macOS no deja que las tareas automáticas entren en Documentos) con tu misma configuración de git;
+- programa una tarea que, a las 10:23 y a las 18:23, del 27 al 7 de cada mes y los lunes, descarga
+  los 9 PDF y, si han cambiado, los sube. Si el Mac estaba dormido, se ejecuta al despertar;
+- te avisa con una notificación del Mac cuando sube PDF nuevos o si algo falla.
+
+Para probarla en el momento: `launchctl kickstart gui/$(id -u)/es.menus-comedor.subir-pdfs`.
+Lo que ha hecho queda en `~/Library/Application Support/menu-comedor/registro.log`.
+Para quitarla: `bash herramientas/instalar-mac.sh --quitar`.
+
+Si un mes el Mac no puede, también puedes descargar los PDF a mano, ponerlos en `pdf/` con el mismo
+nombre que tienen en la web del colegio y subirlos (`git add pdf/ && git commit -m "PDF" && git push`).
+
 ---
 
 ## Personalizar
@@ -222,7 +257,9 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m comedor actualizar             # descarga y lee los PDF del mes
+python -m comedor actualizar --carpeta pdf   # lee los PDF de pdf/
+python -m comedor actualizar             # los descarga de la web del colegio (si te deja) y los lee
+python3 herramientas/subir_pdfs.py --siempre --sin-subir   # descarga los PDF a pdf/, sin subirlos
 python -m comedor actualizar --menu sin-huevo   # solo un menú
 python -m comedor avisar semana          # muestra el aviso semanal por pantalla
 python -m comedor avisar --fecha 2026-10-06   # como si hoy fuera esa fecha
@@ -236,8 +273,12 @@ La web se genera en `sitio/`; para verla: `python -m http.server -d sitio` y abr
 
 ## Si algo falla
 
+- **Empieza el mes y la web sigue con el menú anterior.** Mira `~/Library/Application Support/menu-comedor/registro.log`
+  en el Mac: si pone que la web del colegio no ha devuelto un PDF, el error dice qué ha devuelto
+  (página de mantenimiento, de verificación…). Si el Mac no ha estado encendido, lanza la tarea a mano
+  (paso 6).
 - **GitHub te manda un email de que "Actualizar menú" ha fallado.** Lo más probable es que el colegio
-  haya cambiado el formato del PDF o que su web estuviera caída ese día. Mira el error en la pestaña
+  haya cambiado el formato del PDF. Mira el error en la pestaña
   **Actions**. Si es el formato, el lector está en [`comedor/parser.py`](comedor/parser.py); añade el PDF
   nuevo a `tests/pdf/` y una prueba en [`tests/test_parser.py`](tests/test_parser.py).
 - **Un plato sale mal.** Puedes corregirlo a mano en `datos/MENU/AAAA-MM.json` (se respeta hasta que el

@@ -1,7 +1,8 @@
 """Uso:
 
-    python -m comedor actualizar [--menu CLAVE] [--pdf RUTA]
-                                     descarga los PDF, los lee y guarda datos/MENU/AAAA-MM.json
+    python -m comedor actualizar [--menu CLAVE] [--pdf RUTA | --carpeta pdf]
+                                     descarga los PDF (o los lee de una carpeta)
+                                     y guarda datos/MENU/AAAA-MM.json
     python -m comedor publicar       genera la web y los calendarios en sitio/
     python -m comedor avisar [auto|semana|manana|hoy] [--fecha AAAA-MM-DD]
     MENSAJE="texto" python -m comedor avisar mensaje   envía un aviso libre (p. ej. del colegio)
@@ -23,13 +24,9 @@ from html import escape
 import hashlib
 import json
 import os
-import re
 import shutil
 import sys
 import tempfile
-import time
-import urllib.error
-import urllib.request
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -37,6 +34,7 @@ from zoneinfo import ZoneInfo
 from . import avisos
 from .calendario import generar_ics
 from .categorias import categorias_dia
+from .descarga import descargar
 from .menus import MENU_AVISOS, MENUS, url_pdf
 from .parser import a_json, desde_json, leer_menu
 
@@ -60,57 +58,6 @@ def todos_los_dias(clave: str):
     for fichero in sorted((DATOS / clave).glob("*.json")):
         dias += desde_json(json.loads(fichero.read_text(encoding="utf-8")))
     return dias
-
-
-def _resumen_pagina(contenido: bytes, limite: int = 300) -> str:
-    """Título y comienzo del texto de una página web, para saber qué ha devuelto el colegio."""
-    html = contenido[:20000].decode("utf-8", errors="replace")
-    titulo = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
-    texto = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.I | re.S)
-    texto = " ".join(re.sub(r"<[^>]+>", " ", texto).split())
-    partes = []
-    if titulo:
-        partes.append(f"título «{' '.join(titulo.group(1).split())}»")
-    if texto:
-        partes.append(f"texto «{texto[:limite]}{'…' if len(texto) > limite else ''}»")
-    return "; ".join(partes) or f"empieza por {contenido[:80]!r}"
-
-
-def descargar(url: str, destino: Path, intentos: int = 3, espera: int = 30) -> None:
-    """Descarga un PDF. Si la web del colegio falla o no devuelve un PDF, reintenta.
-
-    Si al final no lo consigue, el error incluye qué ha devuelto la web (código HTTP,
-    dirección final, título y comienzo de la página), para poder saber qué pasaba.
-    """
-    peticion = urllib.request.Request(url, headers={"User-Agent": "menu-comedor (GitHub Actions)"})
-    for intento in range(1, intentos + 1):
-        detalle = ""
-        try:
-            with urllib.request.urlopen(peticion, timeout=60) as r:
-                contenido = r.read()
-                codigo, tipo, final = r.status, r.headers.get("Content-Type", "?"), r.geturl()
-            if contenido.startswith(b"%PDF"):
-                destino.write_bytes(contenido)
-                return
-            problema = f"no ha devuelto un PDF (HTTP {codigo}, {tipo})"
-            if final != url:
-                problema += f", redirige a {final}"
-            detalle = _resumen_pagina(contenido)
-        except urllib.error.HTTPError as e:
-            problema = f"ha respondido con un error HTTP {e.code} ({e.reason})"
-            try:
-                detalle = _resumen_pagina(e.read())
-            except OSError:
-                pass
-        except OSError as e:
-            problema = f"error de conexión: {e}"
-        if intento < intentos:
-            print(f"    intento {intento}: la web del colegio {problema}; reintento en {espera} s")
-            time.sleep(espera)
-    mensaje = f"la web del colegio {problema} tras {intentos} intentos (¿está caída?)"
-    if detalle:
-        mensaje += f"\n      Lo que ha devuelto: {detalle}"
-    raise RuntimeError(mensaje)
 
 
 def actualizar_menu(clave: str, nombre: str, pdf: Path, avisar: bool) -> bool:
@@ -142,13 +89,21 @@ def cmd_actualizar(args) -> None:
         sys.exit(f"No conozco el menú {args.menu!r}. Mira la lista en comedor/menus.py")
     if args.pdf and len(menus) != 1:
         sys.exit("Con --pdf hay que indicar también --menu")
+    if args.pdf and args.carpeta:
+        sys.exit("Usa --pdf o --carpeta, no los dos")
 
     fallos = []
     with tempfile.TemporaryDirectory() as tmp:
         for clave, nombre, fichero in menus:
             try:
-                pdf = Path(args.pdf) if args.pdf else Path(tmp) / fichero
-                if not args.pdf:
+                if args.pdf:
+                    pdf = Path(args.pdf)
+                elif args.carpeta:
+                    pdf = Path(args.carpeta) / fichero
+                    if not pdf.exists():
+                        raise FileNotFoundError(f"no está {pdf}")
+                else:
+                    pdf = Path(tmp) / fichero
                     descargar(url_pdf(fichero), pdf)
                 actualizar_menu(clave, nombre, pdf, avisar=not args.sin_avisar)
             except Exception as e:  # un menú roto no debe impedir actualizar los demás
@@ -243,6 +198,7 @@ def main() -> None:
     a = sub.add_parser("actualizar", help="descarga y lee los PDF del mes")
     a.add_argument("--menu", help="actualizar solo este menú (p. ej. sin-huevo)")
     a.add_argument("--pdf", help="usar un PDF local en vez de descargarlo (con --menu)")
+    a.add_argument("--carpeta", help="leer los PDF de esta carpeta (p. ej. pdf/) en vez de descargarlos")
     a.add_argument("--sin-avisar", action="store_true", help="no avisar por Telegram del menú nuevo")
     a.set_defaults(func=cmd_actualizar)
 
