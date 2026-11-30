@@ -1,0 +1,559 @@
+{
+  "mes": "2026-12",
+  "titulo": "Diciembre 2026",
+  "dias": [
+    {
+      "fecha": "2026-12-01",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Lentejas guisadas con verduras",
+        "alergenos": [
+          "gluten"
+        ]
+      },
+      "segundo": {
+        "nombre": "Tortilla de patata con lechuga y tomate",
+        "alergenos": [
+          "huevo",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan integral",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 719
+    },
+    {
+      "fecha": "2026-12-02",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Crema de zanahoria ecológica",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "segundo": {
+        "nombre": "Salmón horno con lechuga y maíz",
+        "alergenos": [
+          "pescado",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Yogur de soja",
+        "alergenos": [
+          "soja"
+        ]
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 559
+    },
+    {
+      "fecha": "2026-12-03",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Judías blancas guisadas con chorizo",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "segundo": {
+        "nombre": "Filete de pollo a la plancha con ajo y perejil con ensalada de lechuga y",
+        "alergenos": []
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan integral",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 765
+    },
+    {
+      "fecha": "2026-12-04",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Macarrones integrales con tomate",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "mostaza"
+        ]
+      },
+      "segundo": {
+        "nombre": "Abadejo al horno con lechuga y cebolla",
+        "alergenos": [
+          "pescado",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 590
+    },
+    {
+      "fecha": "2026-12-07",
+      "festivo": true,
+      "nota": "FIESTA",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-08",
+      "festivo": true,
+      "nota": "FIESTA",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-09",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Espaguetis integrales con verduras y salsa de tomate",
+        "alergenos": [
+          "gluten",
+          "huevo",
+          "soja",
+          "mostaza"
+        ]
+      },
+      "segundo": {
+        "nombre": "Huevos cocidos con tomate y ensalada de lechuga y maíz",
+        "alergenos": [
+          "huevo"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Yogur de soja",
+        "alergenos": [
+          "soja"
+        ]
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 714
+    },
+    {
+      "fecha": "2026-12-10",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Garbanzos guisados con verduras",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "segundo": {
+        "nombre": "Dorado al horno con lechuga y tomate",
+        "alergenos": [
+          "pescado",
+          "crustáceos",
+          "moluscos",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan integral",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 603
+    },
+    {
+      "fecha": "2026-12-11",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Brócoli con ajo y pimentón",
+        "alergenos": []
+      },
+      "segundo": {
+        "nombre": "Jamoncitos de pollo asados con lechuga y zanahoria",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 589
+    },
+    {
+      "fecha": "2026-12-14",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Lentejas guisadas con verduras",
+        "alergenos": [
+          "gluten"
+        ]
+      },
+      "segundo": {
+        "nombre": "Tortilla de atún con lechuga y maíz",
+        "alergenos": [
+          "huevo",
+          "pescado",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 658
+    },
+    {
+      "fecha": "2026-12-15",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Arroz integral tres delicias",
+        "alergenos": [
+          "huevo"
+        ]
+      },
+      "segundo": {
+        "nombre": "Merluza con ajo perejil con lechuga y cebolla",
+        "alergenos": [
+          "pescado",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan integral",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 624
+    },
+    {
+      "fecha": "2026-12-16",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Sopa de fideos",
+        "alergenos": [
+          "gluten",
+          "huevo",
+          "soja",
+          "mostaza"
+        ]
+      },
+      "segundo": {
+        "nombre": "Cocido de verduras, garbanzos y pollo",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 653
+    },
+    {
+      "fecha": "2026-12-17",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Coliflor rehogada con ajo y pimentón",
+        "alergenos": []
+      },
+      "segundo": {
+        "nombre": "Cinta de lomo a la plancha con patata al horno",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Yogur de soja",
+        "alergenos": [
+          "soja"
+        ]
+      },
+      "pan": {
+        "nombre": "Pan integral",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 733
+    },
+    {
+      "fecha": "2026-12-18",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Judías verdes con aceite y vinagre",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "segundo": {
+        "nombre": "Pasta con boloñesa vegetal",
+        "alergenos": [
+          "gluten",
+          "huevo",
+          "soja",
+          "mostaza"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 643
+    },
+    {
+      "fecha": "2026-12-21",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Crema de verduras ecológica",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "segundo": {
+        "nombre": "Salmón horno con lechuga y maíz",
+        "alergenos": [
+          "pescado",
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Fruta de temporada",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 511
+    },
+    {
+      "fecha": "2026-12-22",
+      "festivo": false,
+      "nota": "",
+      "primero": {
+        "nombre": "Pollo en tempura (harina de maíz)",
+        "alergenos": []
+      },
+      "segundo": {
+        "nombre": "Hamburguesa de ternera casera con tomate frito y patatas fritas",
+        "alergenos": [
+          "sulfitos"
+        ]
+      },
+      "otros_platos": [],
+      "postre": {
+        "nombre": "Postre especial",
+        "alergenos": []
+      },
+      "pan": {
+        "nombre": "Pan",
+        "alergenos": [
+          "gluten",
+          "soja",
+          "sésamo"
+        ]
+      },
+      "kcal": 638
+    },
+    {
+      "fecha": "2026-12-23",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-24",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-25",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-28",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-29",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-30",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    },
+    {
+      "fecha": "2026-12-31",
+      "festivo": true,
+      "nota": "",
+      "primero": null,
+      "segundo": null,
+      "otros_platos": [],
+      "postre": null,
+      "pan": null,
+      "kcal": 0
+    }
+  ],
+  "pdf_sha256": "eff496bad5e5f2185c143490df2c1f42104bcd3e74cebb5b962fcce59644a4b5"
+}
