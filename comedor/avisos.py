@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
@@ -55,7 +57,7 @@ def mensaje_dia(por_fecha: dict, fecha: date, cuando: str) -> str | None:
     return f"🍽 <b>{cuando.capitalize()} ({_fecha_corta(fecha)}) en el comedor:</b>\n{platos}{postre}{evitar}"
 
 
-def enviar_telegram(texto: str) -> None:
+def enviar_telegram(texto: str, intentos: int = 3, espera: int = 20) -> None:
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chat_id = os.environ.get("TELEGRAM_CHAT_ID")
     if not token or not chat_id:
@@ -69,8 +71,20 @@ def enviar_telegram(texto: str) -> None:
         "disable_web_page_preview": "true",
     }).encode()
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    with urllib.request.urlopen(url, data=datos, timeout=30) as r:
-        respuesta = json.load(r)
+    # Si la conexión con Telegram falla (p. ej. "Connection reset by peer"), reintentamos.
+    # Un error HTTP es una respuesta de Telegram: no se reintenta, para no duplicar mensajes.
+    for intento in range(1, intentos + 1):
+        try:
+            with urllib.request.urlopen(url, data=datos, timeout=30) as r:
+                respuesta = json.load(r)
+            break
+        except urllib.error.HTTPError:
+            raise
+        except OSError as e:
+            if intento == intentos:
+                raise
+            print(f"  intento {intento}: no se ha podido conectar con Telegram ({e}); reintento en {espera} s")
+            time.sleep(espera)
     if not respuesta.get("ok"):
         raise RuntimeError(f"Telegram ha respondido con error: {respuesta}")
     print("Mensaje enviado a Telegram.")
